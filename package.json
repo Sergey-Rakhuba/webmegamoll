@@ -1,0 +1,14 @@
+{
+  "name": "webmegamoll",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:api": "pnpm --filter api start:dev",
+    "dev:web": "pnpm --filter web dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "db:up": "docker compose up -d",
+    "db:migrate": "pnpm --filter api db:migrate"
+  }
+}

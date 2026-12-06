@@ -1,0 +1,56 @@
+/* webmegamoll — базова тема: ювелірний бутік × казино × юридична контора */
+:root {
+  --bg: #0e0f12;
+  --bg-elev: #17191e;
+  --line: #2a2d35;
+  --text: #f3efe6;
+  --muted: #a8a397;
+  --gold: #d4af6a;
+  --gold-strong: #e8c886;
+  --emerald: #1f6b57;
+  --danger: #e06c5a;
+  --radius: 14px;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--gold-strong); }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; letter-spacing: 0.01em; }
+img { max-width: 100%; height: auto; display: block; }
+
+.container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0;
+  background: linear-gradient(135deg, var(--gold), #b8893f);
+  color: #1a1408; font-weight: 600; font-size: 15px; cursor: pointer;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 14px; color: var(--muted); }
+.input {
+  min-height: 44px; padding: 0 14px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg-elev); color: var(--text);
+  font-size: 16px;
+}
+.input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+.card {
+  background: var(--bg-elev); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 28px;
+}
+.error { color: var(--danger); font-size: 14px; }
+.muted { color: var(--muted); }

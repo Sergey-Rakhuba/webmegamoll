@@ -1,0 +1,15 @@
+.header {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(14, 15, 18, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 16px; flex-wrap: wrap; }
+.logo { font-family: var(--font-serif); font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: 0.02em; }
+.logo span { color: var(--gold); }
+.nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.nav a:not(:global(.btn)) { color: var(--text); font-size: 15px; }
+@media (max-width: 640px) {
+  .nav { gap: 14px; }
+  .nav a:not(:global(.btn)) { font-size: 14px; }
+}
