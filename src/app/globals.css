@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Дизайн-система webmegamoll: «ювелірний бутік + казино + юридична контора».
+ * Темне тло, золото, сукно казино (смарагд) і бордо, шрифти із засічками для заголовків.
+ */
+@theme {
+  --color-ink: #0b0a08;
+  --color-ink-2: #13110d;
+  --color-ink-3: #1c1913;
+  --color-line: #2c271d;
+  --color-ivory: #f3ecdd;
+  --color-muted: #a59c88;
+  --color-gold: #c9a45c;
+  --color-gold-2: #e8d29a;
+  --color-gold-3: #8a6a2c;
+  --color-felt: #0f3b2e;
+  --color-felt-2: #16533f;
+  --color-claret: #7a1f2b;
+  --color-ok: #4fae84;
+  --color-warn: #d9a441;
+  --color-bad: #c4505c;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  --animate-shimmer: shimmer 6s linear infinite;
+  --animate-spin-slow: spin 60s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes shimmer {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { background: var(--color-ink); color-scheme: dark; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgb(201 164 92 / 0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgb(15 59 46 / 0.25), transparent 60%),
+    var(--color-ink);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  .gold-text {
+    background: linear-gradient(100deg, var(--color-gold), var(--color-gold-2) 30%, #fff3d0 50%, var(--color-gold-2) 70%, var(--color-gold));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide text-ink transition;
+    background: linear-gradient(135deg, var(--color-gold-2), var(--color-gold) 45%, var(--color-gold-3));
+    box-shadow: 0 0 0 1px rgb(232 210 154 / 0.4) inset, 0 8px 30px -10px rgb(201 164 92 / 0.6);
+  }
+  .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/50 px-6 py-3 text-sm font-semibold tracking-wide text-gold-2 transition hover:border-gold hover:bg-gold/10;
+  }
+  .btn-sm { @apply px-4 py-2 text-xs; }
+  .card {
+    @apply rounded-2xl border border-line bg-ink-2/80 backdrop-blur;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-ink-3 px-4 py-2.5 text-sm text-ivory placeholder:text-muted/70 outline-none transition focus:border-gold/70 focus:ring-2 focus:ring-gold/20;
+  }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-muted; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.32em] text-gold; }
+  .h-serif { font-family: var(--font-serif); @apply font-medium tracking-tight; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

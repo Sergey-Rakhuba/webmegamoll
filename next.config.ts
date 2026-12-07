@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
+// Cache Components вимкнено свідомо на етапі 1: сторінки рендеряться динамічно
+// (сесія, модерація, ціни). Міграція на Cache Components — окрема задача.
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  cacheComponents: false,
+  serverExternalPackages: ["sharp"],
+  experimental: {
+    serverActions: { bodySizeLimit: "25mb" },
+  },
   turbopack: {
     rules: {
       "*.css": {
