@@ -15,6 +15,18 @@ const ro: Dict = {
   },
   home: {
     eyebrow: "Marketplace premium",
+    flow: [
+      { t: "SUV, 2021, hibrid", c: "Auto" },
+      { t: "Penthouse cu terasă, 180 m²", c: "Imobiliare" },
+      { t: "Ceas elvețian, oțel", c: "Accesorii" },
+      { t: "Inel cu diamant 1 ct", c: "Bijuterii" },
+      { t: "Smartphone 256 GB, ca nou", c: "Electronice" },
+      { t: "Consultanță juridică", c: "Servicii" },
+      { t: "Laptop pentru designer", c: "Electronice" },
+      { t: "Canapea de designer", c: "Casă și grădină" },
+      { t: "Reparații la cheie", c: "Servicii" },
+      { t: "Manager vânzări", c: "Locuri de muncă" },
+    ],
     title1: "Fiecare lucru",
     title2: "își are prețul.",
     title3: "Noi găsim cumpărătorul.",

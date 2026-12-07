@@ -85,3 +85,37 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Потік карток на головній: кожна картка падає зверху вниз і злегка розгойдується, потім чекає над кадром. */
+@keyframes card-fall {
+  0% { transform: translateY(-75%); opacity: 1; }
+  50% { transform: translateY(105%); opacity: 1; }
+  50.01%, 100% { transform: translateY(-75%); opacity: 0; }
+}
+@keyframes card-sway {
+  0%, 100% { transform: rotate(var(--tilt)) translateX(0); }
+  50% { transform: rotate(calc(var(--tilt) * -0.6)) translateX(6%); }
+}
+.falling-card {
+  left: var(--l);
+  width: var(--w);
+  animation-name: card-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.falling-card-inner {
+  animation: card-sway 7s ease-in-out infinite;
+  transform-origin: 50% 0;
+}
+@media (max-width: 640px) {
+  .falling-card { width: calc(var(--w) + 16%); left: min(var(--l), calc(100% - var(--w) - 16%)); }
+}
+.falling:hover .falling-card, .falling:hover .falling-card-inner { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .falling-card { animation: none !important; opacity: 0; }
+  .falling-card:nth-child(1) { opacity: 1; transform: translateY(4%); }
+  .falling-card:nth-child(2) { opacity: 1; transform: translateY(30%); }
+  .falling-card:nth-child(3) { opacity: 1; transform: translateY(56%); }
+  .falling-card-inner { animation: none !important; transform: rotate(var(--tilt)); }
+}

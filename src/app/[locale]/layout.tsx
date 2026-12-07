@@ -6,6 +6,7 @@ import { getDict, isLocale } from "@/lib/i18n";
 import { LOCALES } from "@/lib/config";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Providers from "@/components/Providers";
 
 const serif = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin", "cyrillic"], weight: ["400", "500", "600", "700"] });
 const sans = Manrope({ variable: "--font-manrope", subsets: ["latin", "cyrillic"] });
@@ -30,9 +31,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html lang={locale} className={`${serif.variable} ${sans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <Header locale={locale} />
-        <main className="flex-1">{children}</main>
-        <Footer locale={locale} />
+        <Providers>
+          <Header locale={locale} />
+          <main className="flex-1">{children}</main>
+          <Footer locale={locale} />
+        </Providers>
       </body>
     </html>
   );

@@ -2,10 +2,11 @@
 import Link from "next/link";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, animate } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import FallingCards from "./FallingCards";
 
 type Props = {
   locale: string;
-  t: { eyebrow: string; title1: string; title2: string; title3: string; lead: string; cta: string; cta2: string; stats: { listings: string; sellers: string; moderation: string } };
+  t: { flow: { t: string; c: string }[]; eyebrow: string; title1: string; title2: string; title3: string; lead: string; cta: string; cta2: string; stats: { listings: string; sellers: string; moderation: string } };
   stats: { active: number; verified: number };
 };
 
@@ -19,70 +20,13 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   return <>{v.toLocaleString("ro-MD")}{suffix}</>;
 }
 
-/** Рулетка-«ювелірний» диск: концентричні кільця з гранями, що повільно обертаються. */
-function Wheel() {
-  const reduce = useReducedMotion();
-  const ticks = Array.from({ length: 36 });
-  return (
-    <div className="relative aspect-square w-full max-w-[520px]">
-      <motion.svg viewBox="0 0 400 400" className="absolute inset-0" animate={reduce ? undefined : { rotate: 360 }} transition={{ duration: 90, repeat: Infinity, ease: "linear" }}>
-        <defs>
-          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#e8d29a" /><stop offset=".5" stopColor="#c9a45c" /><stop offset="1" stopColor="#8a6a2c" />
-          </linearGradient>
-          <radialGradient id="felt" cx=".5" cy=".5" r=".5">
-            <stop offset="0" stopColor="#16533f" /><stop offset="1" stopColor="#0b2a20" />
-          </radialGradient>
-        </defs>
-        <circle cx="200" cy="200" r="196" fill="none" stroke="url(#g1)" strokeWidth="1.5" />
-        {ticks.map((_, i) => {
-          const a = (i / ticks.length) * Math.PI * 2;
-          const r1 = 172, r2 = 194;
-          // Округлення: однаковий рядок на сервері й у браузері (інакше hydration mismatch)
-          const x = (r: number, ang: number) => (200 + r * Math.cos(ang)).toFixed(2);
-          const y = (r: number, ang: number) => (200 + r * Math.sin(ang)).toFixed(2);
-          return (
-            <path key={i}
-              d={`M${x(r1, a)} ${y(r1, a)} L${x(r2, a + 0.087)} ${y(r2, a + 0.087)} L${x(r2, a)} ${y(r2, a)}Z`}
-              fill={i % 2 ? "#7a1f2b" : "#13110d"} stroke="#c9a45c" strokeWidth=".4" />
-          );
-        })}
-        <circle cx="200" cy="200" r="170" fill="url(#felt)" stroke="url(#g1)" strokeWidth="1" />
-        <circle cx="200" cy="200" r="130" fill="none" stroke="#c9a45c" strokeOpacity=".35" strokeDasharray="1 6" />
-      </motion.svg>
-      <motion.svg viewBox="0 0 400 400" className="absolute inset-0" animate={reduce ? undefined : { rotate: -360 }} transition={{ duration: 60, repeat: Infinity, ease: "linear" }}>
-        {Array.from({ length: 8 }).map((_, i) => {
-          const a = (i / 8) * Math.PI * 2;
-          return <line key={i} x1={200} y1={200} x2={(200 + 125 * Math.cos(a)).toFixed(2)} y2={(200 + 125 * Math.sin(a)).toFixed(2)} stroke="#c9a45c" strokeOpacity=".5" strokeWidth=".8" />;
-        })}
-        <circle cx="200" cy="200" r="60" fill="#0b0a08" stroke="#c9a45c" strokeWidth="1" />
-      </motion.svg>
-      {/* Діамант у центрі */}
-      <motion.svg viewBox="0 0 120 100" className="absolute left-1/2 top-1/2 w-[30%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_30px_rgba(232,210,154,.45)]"
-        animate={reduce ? undefined : { y: [0, -8, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}>
-        <defs>
-          <linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff8e6" /><stop offset=".5" stopColor="#e8d29a" /><stop offset="1" stopColor="#8a6a2c" /></linearGradient>
-        </defs>
-        <path d="M20 30 L40 10 H80 L100 30 L60 92 Z" fill="url(#d1)" stroke="#fff8e6" strokeWidth="1" />
-        <path d="M20 30 H100 M40 10 L50 30 L60 92 L70 30 L80 10 M50 30 L60 10 L70 30" fill="none" stroke="#8a6a2c" strokeWidth=".8" />
-      </motion.svg>
-      {/* Кулька рулетки */}
-      {!reduce && (
-        <motion.svg viewBox="0 0 400 400" className="absolute inset-0" animate={{ rotate: [0, 1080, 1440] }} transition={{ duration: 8, repeat: Infinity, repeatDelay: 3, ease: [0.22, 1, 0.36, 1] }}>
-          <circle cx="200" cy="38" r="5" fill="#fff8e6" style={{ filter: "drop-shadow(0 0 6px rgba(255,255,255,.8))" }} />
-        </motion.svg>
-      )}
-    </div>
-  );
-}
-
 export default function Hero({ locale, t, stats }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const mx = useMotionValue(0), my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 60, damping: 20 }), sy = useSpring(my, { stiffness: 60, damping: 20 });
-  const rx = useTransform(sy, [-0.5, 0.5], [6, -6]);
-  const ry = useTransform(sx, [-0.5, 0.5], [-6, 6]);
+  const rx = useTransform(sy, [-0.5, 0.5], [3, -3]);
+  const ry = useTransform(sx, [-0.5, 0.5], [-3, 3]);
 
   const words = [t.title1, t.title2];
   const ease = [0.16, 1, 0.3, 1] as const;
@@ -136,8 +80,8 @@ export default function Hero({ locale, t, stats }: Props) {
             <div><dt className="text-xs text-muted">{t.stats.moderation}</dt><dd className="h-serif gold-text text-4xl"><Counter to={100} suffix="%" /></dd></div>
           </motion.dl>
         </div>
-        <motion.div style={{ rotateX: rx, rotateY: ry, transformPerspective: 1000 }} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4, ease }} className="mx-auto w-full max-w-[520px]">
-          <Wheel />
+        <motion.div style={{ rotateX: rx, rotateY: ry, transformPerspective: 1000 }} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4, ease }} className="mx-auto w-full max-w-[560px]">
+          <FallingCards items={t.flow} />
         </motion.div>
       </div>
     </section>
