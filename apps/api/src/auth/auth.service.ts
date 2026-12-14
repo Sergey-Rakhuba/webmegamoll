@@ -54,7 +54,9 @@ export class AuthService {
     };
   }
 
-  async requestOtp(rawPhone: string): Promise<{ expiresInSec: number }> {
+  async requestOtp(
+    rawPhone: string,
+  ): Promise<{ expiresInSec: number; demoCode?: string }> {
     const phone = this.phoneOrThrow(rawPhone);
     const now = Date.now();
 
@@ -83,6 +85,11 @@ export class AuthService {
       expiresAt: new Date(now + OTP_TTL_MS),
     });
     await this.sms.send(phone, `webmegamoll: ваш код ${code}`);
+    // ДЕМО-РЕЖИМ: код повертається у відповіді, щоб показати його на сторінці входу.
+    // Лише для демонстрації! У продакшні DEMO_SHOW_OTP має бути вимкнено.
+    if (this.config.get<string>('DEMO_SHOW_OTP') === 'true') {
+      return { expiresInSec: OTP_TTL_MS / 1000, demoCode: code };
+    }
     return { expiresInSec: OTP_TTL_MS / 1000 };
   }
 

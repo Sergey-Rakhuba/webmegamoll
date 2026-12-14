@@ -30,13 +30,18 @@ export default function LoginPage() {
   const [acceptPersonalData, setAcceptPersonalData] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [demoCode, setDemoCode] = useState('');
 
   async function requestCode(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
     setError('');
     try {
-      await api('/auth/otp/request', { method: 'POST', body: JSON.stringify({ phone }) });
+      const res = await api<{ demoCode?: string }>('/auth/otp/request', {
+        method: 'POST',
+        body: JSON.stringify({ phone }),
+      });
+      setDemoCode(res.demoCode ?? '');
       setStep('code');
     } catch (err) {
       setError(message(err));
@@ -99,6 +104,11 @@ export default function LoginPage() {
                 Змінити номер
               </button>
             </p>
+            {demoCode && (
+              <p role="status" style={{ margin: 0, padding: '10px 14px', borderRadius: 10, border: '1px dashed var(--gold)', color: 'var(--gold)' }}>
+                Демо-режим: SMS не надсилаються. Ваш код: <strong>{demoCode}</strong>
+              </p>
+            )}
             <div className="field">
               <label htmlFor="code">Код із SMS</label>
               <input
