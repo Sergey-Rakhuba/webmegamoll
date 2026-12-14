@@ -57,3 +57,15 @@ pnpm --filter api test:e2e           # потрібна запущена баз�
 - Реальний SMS-провайдер (зараз `SMS_PROVIDER=console`).
 - Тексти правил і політики конфіденційності — від юриста.
 - Відкликання згоди на обробку даних (GDPR) → видалення акаунта.
+
+## Демо-публікація (Render + Neon)
+
+| Що | Де | Адреса |
+|---|---|---|
+| Сайт | Render, `webmegamoll-web` (Frankfurt, free) | https://webmegamoll-web.onrender.com |
+| API | Render, `webmegamoll-api` (Frankfurt, free) | https://webmegamoll-api.onrender.com/api/health |
+| База | Neon, проєкт `webmegamoll` (aws-eu-central-1) | — |
+
+- Кожен push у `main` автоматично розгортає обидва сервіси. Міграції бази запускаються при старті API.
+- `DEMO_SHOW_OTP=true` на API: SMS-код показується на сторінці входу. **Вимкнути перед запуском для реальних користувачів.**
+- Безкоштовний план Render засинає після простою; перший запит після паузи йде ~1 хв.
